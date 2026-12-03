@@ -240,7 +240,7 @@ DrivMan.Man.0.LongStep.13.Info = Wait for 10sec
 DrivMan.Man.0.LongStep.13.Label = Wait for 10sec
 DrivMan.Man.0.LongStep.13.TimeLimit = 10
 DrivMan.Man.0.LongStep.14.Info = Manually parkOut 1
-DrivMan.Man.0.LongStep.14.EndCond = Car.Fr1.ty > y_lane - 6.1
+DrivMan.Man.0.LongStep.14.EndCond = Car.Fr1.ty > y_lane - 5.5
 DrivMan.Man.0.LongStep.14.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
@@ -252,7 +252,7 @@ DrivMan.Man.0.LongStep.14.Label = Manually parkOut 1
 DrivMan.Man.0.LongStep.14.TimeLimit = 8
 DrivMan.Man.0.LongStep.14.Dyn = Driver 1 0 2
 DrivMan.Man.0.LongStep.15.Info = Manually parkOut 2
-DrivMan.Man.0.LongStep.15.EndCond = Car.Yaw < 0.03
+DrivMan.Man.0.LongStep.15.EndCond = Car.Yaw < 0.01
 DrivMan.Man.0.LongStep.15.Cmds:
 	DVAwr DM.Gas Abs -1 0.05
 DrivMan.Man.0.LongStep.15.Label = Manually parkOut 2
@@ -284,7 +284,7 @@ DrivMan.Man.0.LongStep.17.Clutch = 0 0 0.2 abs
 DrivMan.Man.0.LongStep.17.Gas = 0 0 0.2 abs
 DrivMan.Man.0.LongStep.17.Brake = 0 0 0.2 abs
 DrivMan.Man.0.LongStep.17.BrakePark = 0 0 0.2 abs
-DrivMan.Man.0.LongStep.17.EndCond = Car.Fr1.tx < x_start
+DrivMan.Man.0.LongStep.17.EndCond = Car.Fr1.tx < x_start + 0.3
 DrivMan.Man.0.LongStep.18.Info = Brake
 DrivMan.Man.0.LongStep.18.Cmds:
 	DVAwr DM.Brake Abs -1 0.5
@@ -456,7 +456,7 @@ DrivMan.Man.0.LatStep.13.Info = Wait for 10sec
 DrivMan.Man.0.LatStep.13.Label = Wait for 10sec
 DrivMan.Man.0.LatStep.13.TimeLimit = 10
 DrivMan.Man.0.LatStep.14.Info = Manually parkOut 1
-DrivMan.Man.0.LatStep.14.EndCond = Car.Fr1.ty > y_lane - 6.1
+DrivMan.Man.0.LatStep.14.EndCond = Car.Fr1.ty > y_lane - 5.5
 DrivMan.Man.0.LatStep.14.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
@@ -469,7 +469,7 @@ DrivMan.Man.0.LatStep.14.TimeLimit = 8
 DrivMan.Man.0.LatStep.14.Dyn = Step 0 0.0 1.0 abs 1
 DrivMan.Man.0.LatStep.14.SteerMode = Angle
 DrivMan.Man.0.LatStep.15.Info = Manually parkOut 2
-DrivMan.Man.0.LatStep.15.EndCond = Car.Yaw < 0.03
+DrivMan.Man.0.LatStep.15.EndCond = Car.Yaw < 0.01
 DrivMan.Man.0.LatStep.15.Cmds:
 	DVAwr DM.Gas Abs -1 0.05
 DrivMan.Man.0.LatStep.15.Label = Manually parkOut 2
@@ -493,7 +493,7 @@ DrivMan.Man.0.LatStep.17.Cmds:
 	Eval Time > (Maneuver_Time + 2.500) ? DM.Gas = 0.05
 DrivMan.Man.0.LatStep.17.Label = "Drive back "
 DrivMan.Man.0.LatStep.17.DistLimit = 22
-DrivMan.Man.0.LatStep.17.EndCond = Car.Fr1.tx < x_start
+DrivMan.Man.0.LatStep.17.EndCond = Car.Fr1.tx < x_start + 0.3
 DrivMan.Man.0.LatStep.17.Dyn = Step 0 0.0 1.0 abs 1
 DrivMan.Man.0.LatStep.17.SteerMode = Angle
 DrivMan.Man.0.LatStep.18.Info = Brake
