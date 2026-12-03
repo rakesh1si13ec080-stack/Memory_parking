@@ -88,15 +88,15 @@ Vehicle.StartPos.Type = Route
 Vehicle.StartPos.ObjId = 361
 Vehicle.StartPos = 85.233 0.0
 Vehicle.StartPos.Orientation = 0.0
-DrivMan.nMan = 2
+DrivMan.nMan = 1
 DrivMan.Man.Start.Velocity = 0.0
 DrivMan.Man.Start.SteerAng = 0
 DrivMan.Man.Start.LaneOffset = 0
 DrivMan.Man.Start.OperatorActive = 1
 DrivMan.Man.Start.OperatorState = drive
 DrivMan.VhclOperator.Kind = IPGOperator 1
-DrivMan.Man.0.nLongSteps = 27
-DrivMan.Man.0.nLatSteps = 27
+DrivMan.Man.0.nLongSteps = 25
+DrivMan.Man.0.nLatSteps = 25
 DrivMan.Man.0.CombinedSteps = 1
 DrivMan.Man.0.MaxExec = 1
 DrivMan.Man.0.ConsiderDomain = own
@@ -105,7 +105,6 @@ DrivMan.Man.0.Transition.EndCond = end
 DrivMan.Man.0.Transition.SimultanStart = end
 DrivMan.Man.0.LongStep.0.Info = Setup
 DrivMan.Man.0.LongStep.0.Cmds:
-	Eval first() ? Qu::y_lane = Car.Fr1.ty
 	DVAwr TC_INDICATOR_FLAG.FLAG_0 Abs -1 0
 	DVAwr TC_INDICATOR_FLAG.FLAG_1 Abs -1 0
 	DVAwr TC_INDICATOR_FLAG.FLAG_2 Abs -1 0
@@ -239,7 +238,7 @@ DrivMan.Man.0.LongStep.13.Info = Wait for 10sec
 DrivMan.Man.0.LongStep.13.Label = Wait for 10sec
 DrivMan.Man.0.LongStep.13.TimeLimit = 10
 DrivMan.Man.0.LongStep.14.Info = Manually parkOut 1
-DrivMan.Man.0.LongStep.14.EndCond = Car.Fr1.ty > y_lane - 6.1
+DrivMan.Man.0.LongStep.14.EndCond = Car.ty > -4
 DrivMan.Man.0.LongStep.14.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
@@ -251,13 +250,14 @@ DrivMan.Man.0.LongStep.14.Label = Manually parkOut 1
 DrivMan.Man.0.LongStep.14.TimeLimit = 8
 DrivMan.Man.0.LongStep.14.Dyn = Driver 1 0 2
 DrivMan.Man.0.LongStep.15.Info = Manually parkOut 2
-DrivMan.Man.0.LongStep.15.EndCond = Car.Yaw < 0.03
+DrivMan.Man.0.LongStep.15.EndCond = Car.ty > -4
 DrivMan.Man.0.LongStep.15.Cmds:
 	DVAwr DM.Gas Abs -1 0.05
 DrivMan.Man.0.LongStep.15.Label = Manually parkOut 2
-DrivMan.Man.0.LongStep.15.TimeLimit = 25
+DrivMan.Man.0.LongStep.15.TimeLimit = 6
 DrivMan.Man.0.LongStep.15.Dyn = Driver 1 0 3
 DrivMan.Man.0.LongStep.16.Info = Stop and straighten wheel
+DrivMan.Man.0.LongStep.16.EndCond = Car.ty > -4
 DrivMan.Man.0.LongStep.16.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
@@ -287,51 +287,25 @@ DrivMan.Man.0.LongStep.18.Info = Brake
 DrivMan.Man.0.LongStep.18.Cmds:
 	DVAwr DM.Brake Abs -1 0.5
 DrivMan.Man.0.LongStep.18.TimeLimit = 2
-DrivMan.Man.0.LongStep.19.Info = Drive until it reach position 2
+DrivMan.Man.0.LongStep.19.Info = Stop
 DrivMan.Man.0.LongStep.19.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 0
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=18
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.0.LongStep.19.Label = Drive until it reach position 2
-DrivMan.Man.0.LongStep.19.DistLimit = 7
+	Eval Time > (Maneuver_Time + 0.100) ? DM.Gas    = 0.0
+	Eval Time > (Maneuver_Time + 2.000) ? DM.Brake  = 0.2
+DrivMan.Man.0.LongStep.19.Label = Stop
+DrivMan.Man.0.LongStep.19.TimeLimit = 2
 DrivMan.Man.0.LongStep.19.Dyn = Manual
 DrivMan.Man.0.LongStep.19.Clutch = 0 0 0.2 abs
 DrivMan.Man.0.LongStep.19.Gas = 0 0 0.2 abs
 DrivMan.Man.0.LongStep.19.Brake = 0 0 0.2 abs
 DrivMan.Man.0.LongStep.19.BrakePark = 0 0 0.2 abs
-DrivMan.Man.0.LongStep.20.Info = Stop
+DrivMan.Man.0.LongStep.20.Info = ====== Post-Condition ======
 DrivMan.Man.0.LongStep.20.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
 	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Gas    = 0.0
-	Eval Time > (Maneuver_Time + 2.000) ? DM.Brake  = 0.2
-DrivMan.Man.0.LongStep.20.Label = Stop
-DrivMan.Man.0.LongStep.20.TimeLimit = 2
-DrivMan.Man.0.LongStep.20.Dyn = Manual
-DrivMan.Man.0.LongStep.20.Clutch = 0 0 0.2 abs
-DrivMan.Man.0.LongStep.20.Gas = 0 0 0.2 abs
-DrivMan.Man.0.LongStep.20.Brake = 0 0 0.2 abs
-DrivMan.Man.0.LongStep.20.BrakePark = 0 0 0.2 abs
-DrivMan.Man.0.LongStep.21.Info = Select saved slot
+DrivMan.Man.0.LongStep.20.TimeLimit = 0.1
+DrivMan.Man.0.LongStep.21.Info = Teardown
 DrivMan.Man.0.LongStep.21.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=57
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.0.LongStep.21.TimeLimit = 10
-DrivMan.Man.0.LongStep.22.Info = ====== Post-Condition ======
-DrivMan.Man.0.LongStep.22.Cmds:
-	""
-DrivMan.Man.0.LongStep.22.TimeLimit = 0.1
-DrivMan.Man.0.LongStep.23.Info = Teardown
-DrivMan.Man.0.LongStep.23.Cmds:
 	DVAwr TC_INDICATOR_FLAG.FLAG_0 Abs -1 0
 	DVAwr TC_INDICATOR_FLAG.FLAG_1 Abs -1 0
 	DVAwr TC_INDICATOR_FLAG.FLAG_2 Abs -1 0
@@ -346,18 +320,18 @@ DrivMan.Man.0.LongStep.23.Cmds:
 	""
 	DVAwr IO_CAN_Conti_Veh_CAN.VehInput02.seatOccupancyStatus_frontLeft Abs -1 0
 	DVAwr IO_CAN_Conti_Veh_CAN.VehInput02.Seatbelt_State_frontLeft Abs -1 3
-DrivMan.Man.0.LongStep.23.Label = Teardown
-DrivMan.Man.0.LongStep.23.TimeLimit = 1
-DrivMan.Man.0.LongStep.24.Info = Ignition Off
-DrivMan.Man.0.LongStep.24.Cmds:
+DrivMan.Man.0.LongStep.21.Label = Teardown
+DrivMan.Man.0.LongStep.21.TimeLimit = 1
+DrivMan.Man.0.LongStep.22.Info = Ignition Off
+DrivMan.Man.0.LongStep.22.Cmds:
 	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 0
-DrivMan.Man.0.LongStep.24.TimeLimit = 2
-DrivMan.Man.0.LongStep.25.Info = ECU power off signal
-DrivMan.Man.0.LongStep.25.Cmds:
+DrivMan.Man.0.LongStep.22.TimeLimit = 2
+DrivMan.Man.0.LongStep.23.Info = ECU power off signal
+DrivMan.Man.0.LongStep.23.Cmds:
 	DVAwr ECU_POWER_OFF Abs -1 1
-DrivMan.Man.0.LongStep.25.TimeLimit = 5
-DrivMan.Man.0.LongStep.26.Info = END
-DrivMan.Man.0.LongStep.26.TimeLimit = 0.01
+DrivMan.Man.0.LongStep.23.TimeLimit = 5
+DrivMan.Man.0.LongStep.24.Info = END
+DrivMan.Man.0.LongStep.24.TimeLimit = 0.01
 DrivMan.Man.0.LatStep.0.Info = Setup
 DrivMan.Man.0.LatStep.0.Cmds:
 	DVAwr TC_INDICATOR_FLAG.FLAG_0 Abs -1 0
@@ -480,7 +454,7 @@ DrivMan.Man.0.LatStep.13.Info = Wait for 10sec
 DrivMan.Man.0.LatStep.13.Label = Wait for 10sec
 DrivMan.Man.0.LatStep.13.TimeLimit = 10
 DrivMan.Man.0.LatStep.14.Info = Manually parkOut 1
-DrivMan.Man.0.LatStep.14.EndCond = Car.Fr1.ty > y_lane - 6.1
+DrivMan.Man.0.LatStep.14.EndCond = Car.ty > -4
 DrivMan.Man.0.LatStep.14.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
@@ -490,17 +464,18 @@ DrivMan.Man.0.LatStep.14.Cmds:
 	Eval Time > (Maneuver_Time+0.5) ? DM.Gas = 0.05
 DrivMan.Man.0.LatStep.14.Label = Manually parkOut 1
 DrivMan.Man.0.LatStep.14.TimeLimit = 8
-DrivMan.Man.0.LatStep.14.Dyn = Step 0 0.0 1.0 abs 1
+DrivMan.Man.0.LatStep.14.Dyn = Step 500.0 6 1.5 abs 1
 DrivMan.Man.0.LatStep.14.SteerMode = Angle
 DrivMan.Man.0.LatStep.15.Info = Manually parkOut 2
-DrivMan.Man.0.LatStep.15.EndCond = Car.Yaw < 0.03
+DrivMan.Man.0.LatStep.15.EndCond = Car.ty > -4
 DrivMan.Man.0.LatStep.15.Cmds:
 	DVAwr DM.Gas Abs -1 0.05
 DrivMan.Man.0.LatStep.15.Label = Manually parkOut 2
-DrivMan.Man.0.LatStep.15.TimeLimit = 25
-DrivMan.Man.0.LatStep.15.Dyn = Step -500.0 0.0 1.0 abs 1
+DrivMan.Man.0.LatStep.15.TimeLimit = 6
+DrivMan.Man.0.LatStep.15.Dyn = Step -280 0.0 1 abs 1
 DrivMan.Man.0.LatStep.15.SteerMode = Angle
 DrivMan.Man.0.LatStep.16.Info = Stop and straighten wheel
+DrivMan.Man.0.LatStep.16.EndCond = Car.ty > -4
 DrivMan.Man.0.LatStep.16.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
@@ -517,51 +492,25 @@ DrivMan.Man.0.LatStep.17.Cmds:
 	Eval Time > (Maneuver_Time + 2.500) ? DM.Gas = 0.05
 DrivMan.Man.0.LatStep.17.Label = "Drive back "
 DrivMan.Man.0.LatStep.17.DistLimit = 9
-DrivMan.Man.0.LatStep.17.Dyn = Step 0 0.0 1.0 abs 1
-DrivMan.Man.0.LatStep.17.SteerMode = Angle
 DrivMan.Man.0.LatStep.18.Info = Brake
 DrivMan.Man.0.LatStep.18.Cmds:
 	DVAwr DM.Brake Abs -1 0.5
 DrivMan.Man.0.LatStep.18.TimeLimit = 2
-DrivMan.Man.0.LatStep.18.Dyn = Step 0 0.0 1.0 abs 1
-DrivMan.Man.0.LatStep.18.SteerMode = Angle
-DrivMan.Man.0.LatStep.19.Info = Drive until it reach position 2
+DrivMan.Man.0.LatStep.19.Info = Stop
 DrivMan.Man.0.LatStep.19.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 0
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=18
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.0.LatStep.19.Label = Drive until it reach position 2
-DrivMan.Man.0.LatStep.19.DistLimit = 7
-DrivMan.Man.0.LatStep.19.SteerMode = Angle
-DrivMan.Man.0.LatStep.20.Info = Stop
-DrivMan.Man.0.LatStep.20.Cmds:
 	Eval first() ? Qu::Maneuver_Time = Time
 	""
 	Eval Time > (Maneuver_Time + 0.100) ? DM.Gas    = 0.0
 	Eval Time > (Maneuver_Time + 2.000) ? DM.Brake  = 0.2
-DrivMan.Man.0.LatStep.20.Label = Stop
-DrivMan.Man.0.LatStep.20.TimeLimit = 2
-DrivMan.Man.0.LatStep.20.Dyn = Driver 0
-DrivMan.Man.0.LatStep.21.Info = Select saved slot
+DrivMan.Man.0.LatStep.19.Label = Stop
+DrivMan.Man.0.LatStep.19.TimeLimit = 2
+DrivMan.Man.0.LatStep.19.Dyn = Driver 0
+DrivMan.Man.0.LatStep.20.Info = ====== Post-Condition ======
+DrivMan.Man.0.LatStep.20.Cmds:
+	""
+DrivMan.Man.0.LatStep.20.TimeLimit = 0.1
+DrivMan.Man.0.LatStep.21.Info = Teardown
 DrivMan.Man.0.LatStep.21.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=57
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.0.LatStep.21.TimeLimit = 10
-DrivMan.Man.0.LatStep.22.Info = ====== Post-Condition ======
-DrivMan.Man.0.LatStep.22.Cmds:
-	""
-DrivMan.Man.0.LatStep.22.TimeLimit = 0.1
-DrivMan.Man.0.LatStep.23.Info = Teardown
-DrivMan.Man.0.LatStep.23.Cmds:
 	DVAwr TC_INDICATOR_FLAG.FLAG_0 Abs -1 0
 	DVAwr TC_INDICATOR_FLAG.FLAG_1 Abs -1 0
 	DVAwr TC_INDICATOR_FLAG.FLAG_2 Abs -1 0
@@ -576,408 +525,18 @@ DrivMan.Man.0.LatStep.23.Cmds:
 	""
 	DVAwr IO_CAN_Conti_Veh_CAN.VehInput02.seatOccupancyStatus_frontLeft Abs -1 0
 	DVAwr IO_CAN_Conti_Veh_CAN.VehInput02.Seatbelt_State_frontLeft Abs -1 3
-DrivMan.Man.0.LatStep.23.Label = Teardown
-DrivMan.Man.0.LatStep.23.TimeLimit = 1
-DrivMan.Man.0.LatStep.24.Info = Ignition Off
-DrivMan.Man.0.LatStep.24.Cmds:
+DrivMan.Man.0.LatStep.21.Label = Teardown
+DrivMan.Man.0.LatStep.21.TimeLimit = 1
+DrivMan.Man.0.LatStep.22.Info = Ignition Off
+DrivMan.Man.0.LatStep.22.Cmds:
 	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 0
-DrivMan.Man.0.LatStep.24.TimeLimit = 2
-DrivMan.Man.0.LatStep.25.Info = ECU power off signal
-DrivMan.Man.0.LatStep.25.Cmds:
+DrivMan.Man.0.LatStep.22.TimeLimit = 2
+DrivMan.Man.0.LatStep.23.Info = ECU power off signal
+DrivMan.Man.0.LatStep.23.Cmds:
 	DVAwr ECU_POWER_OFF Abs -1 1
-DrivMan.Man.0.LatStep.25.TimeLimit = 5
-DrivMan.Man.0.LatStep.26.Info = END
-DrivMan.Man.0.LatStep.26.TimeLimit = 0.01
-DrivMan.Man.1.nLongSteps = 21
-DrivMan.Man.1.nLatSteps = 21
-DrivMan.Man.1.CombinedSteps = 1
-DrivMan.Man.1.MaxExec = 1
-DrivMan.Man.1.ConsiderDomain = own
-DrivMan.Man.1.Transition.Interrupt = end
-DrivMan.Man.1.Transition.EndCond = end
-DrivMan.Man.1.Transition.SimultanStart = end
-DrivMan.Man.1.LongStep.0.Info = Wait
-DrivMan.Man.1.LongStep.0.Label = Wait
-DrivMan.Man.1.LongStep.0.TimeLimit = 30
-DrivMan.Man.1.LongStep.1.Info = Ignition ON
-DrivMan.Man.1.LongStep.1.Cmds:
-	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 1
-	""
-DrivMan.Man.1.LongStep.1.Label = Ignition ON
-DrivMan.Man.1.LongStep.1.TimeLimit = 10
-DrivMan.Man.1.LongStep.2.Info = Select memory parking
-DrivMan.Man.1.LongStep.2.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=63
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+4.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=43
-	Eval Time > (Maneuver_Time+5.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+6.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=28
-	Eval Time > (Maneuver_Time+7.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LongStep.2.Label = Select memory parking
-DrivMan.Man.1.LongStep.2.TimeLimit = 5
-DrivMan.Man.1.LongStep.3.Info = Drive until reach the need position
-DrivMan.Man.1.LongStep.3.Cmds:
-	""
-DrivMan.Man.1.LongStep.3.Label = Drive until reach the need position
-DrivMan.Man.1.LongStep.3.DistLimit = 30
-DrivMan.Man.1.LongStep.3.Dyn = Driver 1 0 5
-DrivMan.Man.1.LongStep.4.Info = Start the parking maneuver
-DrivMan.Man.1.LongStep.4.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.1) ? DM.Brake  = 0.5
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 0
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+3.0) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+4.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=18
-	Eval Time > (Maneuver_Time+5.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LongStep.4.Label = Start the parking maneuver
-DrivMan.Man.1.LongStep.4.TimeLimit = 5
-DrivMan.Man.1.LongStep.4.Dyn = Manual
-DrivMan.Man.1.LongStep.4.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.4.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.4.Brake = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.4.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.5.Info = Parking success
-DrivMan.Man.1.LongStep.5.EndCond = IO_CAN_AP_Private_CAN.APHMIInGeneral1.APHMIParkingProcedureCtrlState == 12
-DrivMan.Man.1.LongStep.5.Cmds:
-	""
-DrivMan.Man.1.LongStep.5.Label = Parking success
-DrivMan.Man.1.LongStep.5.TimeLimit = 100
-DrivMan.Man.1.LongStep.5.Dyn = Manual
-DrivMan.Man.1.LongStep.5.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.5.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.5.Brake = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.5.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.6.Info = Select slot 3 and Save
-DrivMan.Man.1.LongStep.6.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	DVAwr DM.Brake Abs -1 0
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+3.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=53
-	Eval Time > (Maneuver_Time+4.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+6.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=60
-	Eval Time > (Maneuver_Time+7.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+9.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=53
-	Eval Time > (Maneuver_Time+10.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-DrivMan.Man.1.LongStep.6.Label = Select slot 3 and Save
-DrivMan.Man.1.LongStep.6.TimeLimit = 20
-DrivMan.Man.1.LongStep.6.Dyn = Manual
-DrivMan.Man.1.LongStep.6.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.6.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.6.Brake = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.6.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.7.Info = Wait for 10sec
-DrivMan.Man.1.LongStep.7.Label = Wait for 10sec
-DrivMan.Man.1.LongStep.7.TimeLimit = 10
-DrivMan.Man.1.LongStep.8.Info = Start Phase
-DrivMan.Man.1.LongStep.8.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 1
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake        = 0.2
-	Eval Time > (Maneuver_Time + 1.500) ? DM.SelectorCtrl = 0
-DrivMan.Man.1.LongStep.8.Label = Start Phase
-DrivMan.Man.1.LongStep.8.TimeLimit = 2
-DrivMan.Man.1.LongStep.8.Dyn = Driver 1 0.0 0
-DrivMan.Man.1.LongStep.9.Info = Manually parkOut 1
-DrivMan.Man.1.LongStep.9.EndCond = Car.Fr1.ty > y_lane - 6.1
-DrivMan.Man.1.LongStep.9.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 2
-	Eval Time > (Maneuver_Time+0.2) ? DM.GearNo = 1
-	Eval Time > (Maneuver_Time+0.5) ? DM.Gas = 0.05
-DrivMan.Man.1.LongStep.9.Label = Manually parkOut 1
-DrivMan.Man.1.LongStep.9.TimeLimit = 8
-DrivMan.Man.1.LongStep.9.Dyn = Driver 1 0 2
-DrivMan.Man.1.LongStep.10.Info = Manually parkOut 2
-DrivMan.Man.1.LongStep.10.EndCond = Car.Yaw < 0.03
-DrivMan.Man.1.LongStep.10.Cmds:
-	DVAwr DM.Gas Abs -1 0.05
-DrivMan.Man.1.LongStep.10.Label = Manually parkOut 2
-DrivMan.Man.1.LongStep.10.TimeLimit = 25
-DrivMan.Man.1.LongStep.10.Dyn = Driver 1 0 3
-DrivMan.Man.1.LongStep.11.Info = Stop and straighten wheel
-DrivMan.Man.1.LongStep.11.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 1
-	Eval Time > (Maneuver_Time + 1.0) ? DM.Brake  = 1
-DrivMan.Man.1.LongStep.11.TimeLimit = 2
-DrivMan.Man.1.LongStep.11.Dyn = Manual
-DrivMan.Man.1.LongStep.11.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.11.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.11.Brake = 1 0 0.2 abs
-DrivMan.Man.1.LongStep.11.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.11.Gear = 0 0 0.0 abs
-DrivMan.Man.1.LongStep.12.Info = Drive back
-DrivMan.Man.1.LongStep.12.Cmds:
-	DVArel *
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake        = 0
-	Eval Time > (Maneuver_Time + 1.500) ? DM.SelectorCtrl = -1
-	Eval Time > (Maneuver_Time + 2.500) ? DM.Gas = 0.05
-DrivMan.Man.1.LongStep.12.Label = "Drive back "
-DrivMan.Man.1.LongStep.12.DistLimit = 9
-DrivMan.Man.1.LongStep.12.Dyn = Manual
-DrivMan.Man.1.LongStep.12.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.12.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.12.Brake = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.12.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.13.Info = Brake
-DrivMan.Man.1.LongStep.13.Cmds:
-	DVAwr DM.Brake Abs -1 0.5
-DrivMan.Man.1.LongStep.13.TimeLimit = 2
-DrivMan.Man.1.LongStep.14.Info = Drive until it reach position 2
-DrivMan.Man.1.LongStep.14.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 0
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=18
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LongStep.14.Label = Drive until it reach position 2
-DrivMan.Man.1.LongStep.14.DistLimit = 7
-DrivMan.Man.1.LongStep.14.Dyn = Manual
-DrivMan.Man.1.LongStep.14.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.14.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.14.Brake = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.14.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.15.Info = Steer left to 10 degree
-DrivMan.Man.1.LongStep.15.DistLimit = 2
-DrivMan.Man.1.LongStep.15.Dyn = Driver 1 0 2
-DrivMan.Man.1.LongStep.16.Info = Stop
-DrivMan.Man.1.LongStep.16.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Gas    = 0.0
-	Eval Time > (Maneuver_Time + 2.000) ? DM.Brake  = 0.2
-DrivMan.Man.1.LongStep.16.Label = Stop
-DrivMan.Man.1.LongStep.16.TimeLimit = 2
-DrivMan.Man.1.LongStep.16.Dyn = Manual
-DrivMan.Man.1.LongStep.16.Clutch = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.16.Gas = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.16.Brake = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.16.BrakePark = 0 0 0.2 abs
-DrivMan.Man.1.LongStep.17.Info = Select saved slot
-DrivMan.Man.1.LongStep.17.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=57
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LongStep.17.TimeLimit = 10
-DrivMan.Man.1.LongStep.18.Info = Ignition OFF
-DrivMan.Man.1.LongStep.18.Cmds:
-	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 0
-DrivMan.Man.1.LongStep.18.Label = Ignition OFF
-DrivMan.Man.1.LongStep.18.TimeLimit = 2
-DrivMan.Man.1.LongStep.19.Info = ECU power off signal
-DrivMan.Man.1.LongStep.19.Cmds:
-	DVAwr ECU_POWER_OFF Abs -1 1
-DrivMan.Man.1.LongStep.19.Label = ECU power off signal
-DrivMan.Man.1.LongStep.19.TimeLimit = 5
-DrivMan.Man.1.LongStep.20.Info = END
-DrivMan.Man.1.LongStep.20.Label = END
-DrivMan.Man.1.LongStep.20.TimeLimit = 1
-DrivMan.Man.1.LatStep.0.Info = Wait
-DrivMan.Man.1.LatStep.0.Label = Wait
-DrivMan.Man.1.LatStep.0.TimeLimit = 30
-DrivMan.Man.1.LatStep.1.Info = Ignition ON
-DrivMan.Man.1.LatStep.1.Cmds:
-	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 1
-	""
-DrivMan.Man.1.LatStep.1.Label = Ignition ON
-DrivMan.Man.1.LatStep.1.TimeLimit = 10
-DrivMan.Man.1.LatStep.2.Info = Select memory parking
-DrivMan.Man.1.LatStep.2.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=63
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+4.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=43
-	Eval Time > (Maneuver_Time+5.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+6.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=28
-	Eval Time > (Maneuver_Time+7.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LatStep.2.Label = Select memory parking
-DrivMan.Man.1.LatStep.2.TimeLimit = 5
-DrivMan.Man.1.LatStep.2.SteerMode = Angle
-DrivMan.Man.1.LatStep.3.Info = Drive until reach the need position
-DrivMan.Man.1.LatStep.3.Cmds:
-	""
-DrivMan.Man.1.LatStep.3.Label = Drive until reach the need position
-DrivMan.Man.1.LatStep.3.DistLimit = 30
-DrivMan.Man.1.LatStep.3.SteerMode = Angle
-DrivMan.Man.1.LatStep.4.Info = Start the parking maneuver
-DrivMan.Man.1.LatStep.4.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.1) ? DM.Brake  = 0.5
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 0
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+3.0) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+4.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=18
-	Eval Time > (Maneuver_Time+5.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LatStep.4.Label = Start the parking maneuver
-DrivMan.Man.1.LatStep.4.TimeLimit = 5
-DrivMan.Man.1.LatStep.4.SteerMode = Angle
-DrivMan.Man.1.LatStep.5.Info = Parking success
-DrivMan.Man.1.LatStep.5.EndCond = IO_CAN_AP_Private_CAN.APHMIInGeneral1.APHMIParkingProcedureCtrlState == 12
-DrivMan.Man.1.LatStep.5.Cmds:
-	""
-DrivMan.Man.1.LatStep.5.Label = Parking success
-DrivMan.Man.1.LatStep.5.TimeLimit = 100
-DrivMan.Man.1.LatStep.6.Info = Select slot 3 and Save
-DrivMan.Man.1.LatStep.6.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	DVAwr DM.Brake Abs -1 0
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+3.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=53
-	Eval Time > (Maneuver_Time+4.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+6.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=60
-	Eval Time > (Maneuver_Time+7.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-	Eval Time > (Maneuver_Time+9.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=53
-	Eval Time > (Maneuver_Time+10.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	""
-DrivMan.Man.1.LatStep.6.Label = Select slot 3 and Save
-DrivMan.Man.1.LatStep.6.TimeLimit = 20
-DrivMan.Man.1.LatStep.7.Info = Wait for 10sec
-DrivMan.Man.1.LatStep.7.Label = Wait for 10sec
-DrivMan.Man.1.LatStep.7.TimeLimit = 10
-DrivMan.Man.1.LatStep.8.Info = Start Phase
-DrivMan.Man.1.LatStep.8.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 1
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake        = 0.2
-	Eval Time > (Maneuver_Time + 1.500) ? DM.SelectorCtrl = 0
-DrivMan.Man.1.LatStep.8.Label = Start Phase
-DrivMan.Man.1.LatStep.8.TimeLimit = 2
-DrivMan.Man.1.LatStep.8.Dyn = Driver 0
-DrivMan.Man.1.LatStep.9.Info = Manually parkOut 1
-DrivMan.Man.1.LatStep.9.EndCond = Car.Fr1.ty > y_lane - 6.1
-DrivMan.Man.1.LatStep.9.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 2
-	Eval Time > (Maneuver_Time+0.2) ? DM.GearNo = 1
-	Eval Time > (Maneuver_Time+0.5) ? DM.Gas = 0.05
-DrivMan.Man.1.LatStep.9.Label = Manually parkOut 1
-DrivMan.Man.1.LatStep.9.TimeLimit = 8
-DrivMan.Man.1.LatStep.9.Dyn = Step 0 0.0 1.0 abs 1
-DrivMan.Man.1.LatStep.9.SteerMode = Angle
-DrivMan.Man.1.LatStep.10.Info = Manually parkOut 2
-DrivMan.Man.1.LatStep.10.EndCond = Car.Yaw < 0.03
-DrivMan.Man.1.LatStep.10.Cmds:
-	DVAwr DM.Gas Abs -1 0.05
-DrivMan.Man.1.LatStep.10.Label = Manually parkOut 2
-DrivMan.Man.1.LatStep.10.TimeLimit = 25
-DrivMan.Man.1.LatStep.10.Dyn = Step -500.0 0.0 1.0 abs 1
-DrivMan.Man.1.LatStep.10.SteerMode = Angle
-DrivMan.Man.1.LatStep.11.Info = Stop and straighten wheel
-DrivMan.Man.1.LatStep.11.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 1
-	Eval Time > (Maneuver_Time + 1.0) ? DM.Brake  = 1
-DrivMan.Man.1.LatStep.11.TimeLimit = 2
-DrivMan.Man.1.LatStep.11.Dyn = Step 0 0.0 1.0 abs 1
-DrivMan.Man.1.LatStep.11.SteerMode = Angle
-DrivMan.Man.1.LatStep.12.Info = Drive back
-DrivMan.Man.1.LatStep.12.Cmds:
-	DVArel *
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake        = 0
-	Eval Time > (Maneuver_Time + 1.500) ? DM.SelectorCtrl = -1
-	Eval Time > (Maneuver_Time + 2.500) ? DM.Gas = 0.05
-DrivMan.Man.1.LatStep.12.Label = "Drive back "
-DrivMan.Man.1.LatStep.12.DistLimit = 9
-DrivMan.Man.1.LatStep.12.Dyn = Step 0 0.0 1.0 abs 1
-DrivMan.Man.1.LatStep.12.SteerMode = Angle
-DrivMan.Man.1.LatStep.13.Info = Brake
-DrivMan.Man.1.LatStep.13.Cmds:
-	DVAwr DM.Brake Abs -1 0.5
-DrivMan.Man.1.LatStep.13.TimeLimit = 2
-DrivMan.Man.1.LatStep.13.Dyn = Step 0 0.0 1.0 abs 1
-DrivMan.Man.1.LatStep.13.SteerMode = Angle
-DrivMan.Man.1.LatStep.14.Info = Drive until it reach position 2
-DrivMan.Man.1.LatStep.14.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Brake  = 0
-	Eval Time > (Maneuver_Time+0.2) ? DM.SelectorCtrl = 0
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=18
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LatStep.14.Label = Drive until it reach position 2
-DrivMan.Man.1.LatStep.14.DistLimit = 7
-DrivMan.Man.1.LatStep.14.SteerMode = Angle
-DrivMan.Man.1.LatStep.15.Info = Steer left to 10 degree
-DrivMan.Man.1.LatStep.15.DistLimit = 2
-DrivMan.Man.1.LatStep.15.Dyn = Step 130 0.0 1.0 abs 1
-DrivMan.Man.1.LatStep.15.SteerMode = Angle
-DrivMan.Man.1.LatStep.16.Info = Stop
-DrivMan.Man.1.LatStep.16.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	Eval Time > (Maneuver_Time + 0.100) ? DM.Gas    = 0.0
-	Eval Time > (Maneuver_Time + 2.000) ? DM.Brake  = 0.2
-DrivMan.Man.1.LatStep.16.Label = Stop
-DrivMan.Man.1.LatStep.16.TimeLimit = 2
-DrivMan.Man.1.LatStep.16.Dyn = Driver 0
-DrivMan.Man.1.LatStep.17.Info = Select saved slot
-DrivMan.Man.1.LatStep.17.Cmds:
-	Eval first() ? Qu::Maneuver_Time = Time
-	""
-	# HMI UserInput
-	Eval first() ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-	Eval Time > (Maneuver_Time+1.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=57
-	Eval Time > (Maneuver_Time+2.0) ? AP.hmiOutputPort.userActionHeadUnit_nu=0
-DrivMan.Man.1.LatStep.17.TimeLimit = 10
-DrivMan.Man.1.LatStep.18.Info = Ignition OFF
-DrivMan.Man.1.LatStep.18.Cmds:
-	DVAwr IO_CAN_Conti_Veh_CAN.VehInput05.IgnitionOn Abs -1 0
-DrivMan.Man.1.LatStep.18.Label = Ignition OFF
-DrivMan.Man.1.LatStep.18.TimeLimit = 2
-DrivMan.Man.1.LatStep.18.SteerMode = Angle
-DrivMan.Man.1.LatStep.19.Info = ECU power off signal
-DrivMan.Man.1.LatStep.19.Cmds:
-	DVAwr ECU_POWER_OFF Abs -1 1
-DrivMan.Man.1.LatStep.19.Label = ECU power off signal
-DrivMan.Man.1.LatStep.19.TimeLimit = 5
-DrivMan.Man.1.LatStep.20.Info = END
-DrivMan.Man.1.LatStep.20.Label = END
-DrivMan.Man.1.LatStep.20.TimeLimit = 1
+DrivMan.Man.0.LatStep.23.TimeLimit = 5
+DrivMan.Man.0.LatStep.24.Info = END
+DrivMan.Man.0.LatStep.24.TimeLimit = 0.01
 Traffic.SpeedUnit = ms
 Traffic.IFF.FName =
 Traffic.IFF.Time.Name = Time
